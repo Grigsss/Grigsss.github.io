@@ -1,0 +1,991 @@
+/*==============================================================
+  custom.css – Grigas Sabinskas CV
+  Įkeliamas PO main.css, todėl čia aprašyti stiliai perrašo šabloną.
+==============================================================*/
+
+/*--------------------------------------------------------------
+# Spalvų ir šriftų kintamieji
+--------------------------------------------------------------*/
+:root {
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --heading-font: "Space Grotesk", "Inter", sans-serif;
+  --nav-font: "Inter", sans-serif;
+  --mono-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --default-color: #1f2a33;
+  --heading-color: #0b1f33;
+  --accent-color: #0e7c66;
+  --accent-dark: #0a5e4d;
+  --accent-light: #2bd4a8;
+  --nav-color: #0b1f33;
+  --nav-hover-color: #0e7c66;
+  --error-color: #c62828;
+
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(11, 31, 51, 0.10);
+}
+
+.light-background {
+  --background-color: #f3f7f6;
+}
+
+/*==============================================================
+  LD9 – PRIVALOMA UŽDUOTIS
+==============================================================*/
+
+/* 2. Tipografija ------------------------------------------- */
+body {
+  font-family: var(--default-font);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.6rem; font-weight: 700; }
+h2 { font-size: 2.1rem; font-weight: 700; }
+h3 { font-size: 1.5rem; font-weight: 600; }
+h4 { font-size: 1.15rem; font-weight: 600; }
+h5 { font-size: 1rem; font-weight: 600; color: var(--accent-dark); }
+h6 { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.section-title h2 {
+  font-size: 2.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.section-title h2::after {
+  width: 80px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+}
+
+.hero h2 {
+  font-family: var(--heading-font);
+  font-size: 68px;
+  color: var(--heading-color);
+}
+
+.hero p span {
+  font-family: var(--mono-font);
+  color: var(--accent-dark);
+  border-bottom-width: 3px;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #33414d;
+  margin-bottom: 1rem;
+}
+
+.fst-italic {
+  border-left: 4px solid var(--accent-color);
+  padding-left: 16px !important;
+  color: #2c3b47;
+}
+
+/* 3a. Mygtukai ir jų pseudo-klasės --------------------------- */
+button,
+.btn-submit,
+.btn-clear {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 10px;
+  padding: 12px 30px;
+  border: 2px solid var(--accent-color);
+  background: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--accent-dark);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+button:hover,
+.btn-submit:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #073f34;
+}
+
+button:active,
+.btn-submit:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #073f34;
+}
+
+.btn-clear {
+  background: transparent;
+  color: var(--accent-dark);
+  box-shadow: 0 4px 0 rgba(14, 124, 102, 0.3);
+}
+
+.btn-clear:hover {
+  background: rgba(14, 124, 102, 0.08);
+  color: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.btn-clear:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+button:disabled,
+.btn-submit:disabled,
+.btn-submit:disabled:hover {
+  background: #b7c4c1;
+  border-color: #b7c4c1;
+  color: #4b5a58;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* 3b. Nuorodos ---------------------------------------------- */
+a {
+  color: var(--accent-color);
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-light), var(--accent-light));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease, color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-dark);
+  background-size: 100% 2px;
+}
+
+/* nuorodoms-ikonoms pabraukimo nereikia */
+.navmenu a,
+.social-links a,
+.scroll-top,
+.portfolio-info a,
+.footer .credits a {
+  background-image: none;
+}
+
+/* 4a. Tarpai (margin / padding) skiltyse Apie, Patirtis, Atlikti darbai */
+#about,
+#resume,
+#portfolio {
+  padding: 90px 0;
+}
+
+#about .section-title,
+#resume .section-title,
+#portfolio .section-title {
+  padding-bottom: 40px;
+}
+
+.about .content ul li {
+  padding-bottom: 14px;
+}
+
+.resume .resume-title {
+  margin-top: 30px;
+  margin-bottom: 26px;
+}
+
+.resume .resume-item {
+  padding: 0 0 30px 28px;
+}
+
+.portfolio .portfolio-filters {
+  margin-bottom: 36px;
+}
+
+.portfolio .isotope-container {
+  --bs-gutter-x: 2rem;
+  --bs-gutter-y: 2rem;
+}
+
+/* 4b. Turinio blokų išvaizda: kraštinės, užapvalinimai, šešėliai */
+.about .content {
+  background: #ffffff;
+  border: 1px solid #dbe7e4;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.about img.img-fluid {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 4px solid #ffffff;
+}
+
+.resume .resume-item h5 {
+  background: rgba(14, 124, 102, 0.1);
+  color: var(--accent-dark);
+  border-radius: 20px;
+}
+
+.resume .col-lg-6 > .resume-item {
+  background: #ffffff;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+  padding-top: 18px;
+  padding-right: 20px;
+  margin-bottom: 18px;
+}
+
+.resume .resume-item::before {
+  top: 18px;
+}
+
+.portfolio .portfolio-item img {
+  border-radius: var(--radius);
+  border: 1px solid #dbe7e4;
+  box-shadow: var(--shadow);
+}
+
+.portfolio .portfolio-item .portfolio-info {
+  border-radius: 10px;
+}
+
+.services .service-item {
+  border-radius: var(--radius);
+  border: 1px solid #dbe7e4;
+  box-shadow: var(--shadow);
+}
+
+.contact .info-item {
+  border-radius: var(--radius);
+}
+
+/* 5. Dviejų komponentų stiliaus atnaujinimas ------------------ */
+
+/* 5.1 Navigacijos juosta */
+.navmenu a,
+.navmenu a:focus {
+  background: #0b1f33;
+  color: #e6f4f1;
+  border: 2px solid rgba(43, 212, 168, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(11, 31, 51, 0.25);
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus,
+.navmenu li:hover > a {
+  background: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-light);
+}
+
+.navmenu a i,
+.navmenu a:focus i {
+  color: inherit;
+}
+
+@media (max-width: 1199px) {
+  .header {
+    background: #f3f7f6;
+  }
+}
+
+/* 5.2 „Į viršų“ mygtukas */
+.scroll-top {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b1f33, var(--accent-color));
+  border: 2px solid var(--accent-light);
+  box-shadow: 0 8px 22px rgba(14, 124, 102, 0.45);
+}
+
+.scroll-top i {
+  font-size: 28px;
+}
+
+.scroll-top:hover {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+  transform: translateY(-3px);
+}
+
+/* (papildomai) įgūdžių progreso juostos */
+.skills .progress-bar-wrap {
+  height: 12px;
+  border-radius: 12px;
+  background: #dbe7e4;
+  overflow: hidden;
+}
+
+.skills .progress-bar {
+  height: 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+}
+
+.skills .progress .skill .val {
+  font-family: var(--mono-font);
+  color: var(--accent-dark);
+}
+
+/*==============================================================
+  LD9 – PAPILDOMA UŽDUOTIS (sąrašai ir lentelė)
+==============================================================*/
+
+/* Bendras paslaugų blokų stilius */
+.services-block {
+  background: #ffffff;
+  border: 1px solid #dbe7e4;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  margin-top: 32px;
+}
+
+.services-lists .services-block {
+  margin-top: 0;
+}
+
+.services-lists {
+  margin-top: 8px;
+}
+
+.services-block h3 {
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+
+/* 1a. Nenumeruotas sąrašas – pseudo-elementas vietoje taško */
+.tools-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.tools-list > li {
+  position: relative;
+  padding: 8px 0 8px 34px;
+  border-bottom: 1px dashed #dbe7e4;
+}
+
+.tools-list > li:last-child {
+  border-bottom: 0;
+}
+
+.tools-list > li::before {
+  content: "\f52f"; /* bootstrap-icons: shield-check */
+  font-family: "bootstrap-icons";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--accent-color);
+  font-size: 1.1rem;
+}
+
+/* 1a. Numeruotas sąrašas – CSS skaitikliai */
+.steps-list {
+  list-style: none;
+  counter-reset: zingsnis;
+  padding-left: 0;
+  margin: 0;
+}
+
+.steps-list > li {
+  counter-increment: zingsnis;
+  position: relative;
+  padding: 8px 0 8px 50px;
+  min-height: 40px;
+}
+
+.steps-list > li::before {
+  content: counter(zingsnis);
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 1b. Įdėtiniai sąrašai – atskiras stilius */
+.tools-list ul,
+.steps-list ol {
+  list-style: none;
+  counter-reset: pozingsnis;
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  background: #eef6f4;
+  border-left: 3px solid var(--accent-light);
+  border-radius: 0 10px 10px 0;
+}
+
+.tools-list ul li,
+.steps-list ol li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+  font-size: 0.93rem;
+  color: #2c3b47;
+}
+
+.tools-list ul li::before {
+  content: "›";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.steps-list ol li {
+  counter-increment: pozingsnis;
+  padding-left: 40px;
+}
+
+.steps-list ol li::before {
+  content: counter(zingsnis) "." counter(pozingsnis);
+  position: absolute;
+  left: 0;
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+/* 2. Lentelė */
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.services-table th,
+.services-table td {
+  padding: 14px 18px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.services-table thead th {
+  background: #0b1f33;
+  color: #ffffff;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+  border-bottom: 3px solid var(--accent-light);
+}
+
+.services-table tbody tr:nth-child(even) {
+  background: #eef6f4;
+}
+
+.services-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.services-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.services-table tbody tr:hover {
+  background: #d3ede6;
+}
+
+.services-table td:last-child {
+  font-family: var(--mono-font);
+  font-weight: 600;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+/* Medija (LD8 papildoma) */
+.media-block h4 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.media-video {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #0b1f33;
+  aspect-ratio: 16 / 9;
+}
+
+.media-block .ratio iframe {
+  border-radius: 10px;
+}
+
+.media-audio {
+  width: 100%;
+}
+
+/*==============================================================
+  LD10 – PAPILDOMA UŽDUOTIS
+==============================================================*/
+
+/* 1. „Paslaugų“ skilties animuotas gradientinis fonas */
+.services {
+  background: linear-gradient(120deg, #e3f4ef, #dbe9f6, #e9e3f6, #d9f2ea);
+  background-size: 300% 300%;
+  animation: gradientShift 14s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. „Apie“ skilties animuotos CSS figūros */
+.about {
+  position: relative;
+}
+
+.about > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  display: block;
+  opacity: 0.5;
+}
+
+.shape-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-light), var(--accent-color));
+  top: 12%;
+  left: 3%;
+  animation: floatY 6s ease-in-out infinite;
+}
+
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 78px solid #5b8def;
+  bottom: 10%;
+  right: 4%;
+  animation: spin 12s linear infinite;
+}
+
+.shape-square {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background: #f4a261;
+  bottom: 14%;
+  left: 6%;
+  animation: pulseScale 4s ease-in-out infinite;
+}
+
+.shape-ring {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 10px dashed var(--accent-color);
+  top: 8%;
+  right: 6%;
+  animation: spin 18s linear infinite reverse, floatX 7s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+@keyframes floatX {
+  0%, 100% { translate: 0 0; }
+  50% { translate: -25px 10px; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.35) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services,
+  .shape {
+    animation: none;
+  }
+}
+
+/*==============================================================
+  LD10 – PRIVALOMA UŽDUOTIS (kompetencijų pažangos modulis)
+==============================================================*/
+.kompetencijos {
+  background: #f3f7f6;
+}
+
+/* 3–4. XP, lygio, rango sritis ir progreso juosta */
+.xp-panel {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+  background: #0b1f33;
+  color: #e6f4f1;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.xp-info {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.xp-info-item {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(43, 212, 168, 0.3);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.xp-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a9c7c0;
+}
+
+.xp-value {
+  font-family: var(--heading-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.xp-rank {
+  color: var(--accent-light);
+}
+
+.xp-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #cfe3de;
+}
+
+.xp-progress-head span:last-child {
+  font-family: var(--mono-font);
+  color: #ffffff;
+}
+
+.xp-progress-track {
+  height: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.xp-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+  box-shadow: 0 0 12px rgba(43, 212, 168, 0.6);
+  transition: width 0.6s ease;
+}
+
+.xp-progress-note {
+  display: block;
+  margin-top: 6px;
+  color: #a9c7c0;
+}
+
+/* 5. Statistikos sritis */
+.skill-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #dbe7e4;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-card i {
+  font-size: 1.6rem;
+  color: var(--accent-color);
+}
+
+.stat-value {
+  font-family: var(--heading-font);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #4b5a66;
+}
+
+/* 2. Kanban lenta */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.kanban-column {
+  background: #e6efed;
+  border-radius: var(--radius);
+  padding: 16px;
+  border-top: 5px solid;
+  min-height: 220px;
+}
+
+.column-planned { border-top-color: #5b8def; }
+.column-learning { border-top-color: #f4a261; }
+.column-done { border-top-color: var(--accent-color); }
+
+.kanban-column-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.kanban-column-head h3 {
+  font-size: 1.1rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kanban-count {
+  background: #0b1f33;
+  color: #ffffff;
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  border-radius: 20px;
+  padding: 2px 10px;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 3px 10px rgba(11, 31, 51, 0.08);
+  border-left: 4px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.column-planned .skill-card { border-left-color: #5b8def; }
+.column-learning .skill-card { border-left-color: #f4a261; }
+.column-done .skill-card { border-left-color: var(--accent-color); }
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(11, 31, 51, 0.14);
+}
+
+.skill-card h4 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+
+.skill-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.status-planned { background: #e3ebfc; color: #2a52a8; }
+.status-learning { background: #fdeedd; color: #9a4f0c; }
+.status-done { background: #d6f0e8; color: #0a5e4d; }
+
+.skill-xp {
+  font-family: var(--mono-font);
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+@media (max-width: 991px) {
+  .xp-panel { grid-template-columns: 1fr; }
+  .kanban-board { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575px) {
+  .skill-stats { grid-template-columns: 1fr; }
+  .hero h2 { font-size: 38px; }
+}
+
+/*==============================================================
+  LD11 – Kontaktų forma
+==============================================================*/
+.contact-form {
+  background: #ffffff;
+  border: 1px solid #dbe7e4;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.contact-form .form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--heading-color);
+  margin-bottom: 6px;
+}
+
+.contact-form .form-control {
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #c7d6d2;
+  background: #fbfdfc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(14, 124, 102, 0.15);
+}
+
+.contact-form .form-control.is-invalid {
+  border-color: var(--error-color);
+  background-image: none;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12);
+}
+
+.contact-form .form-control.is-valid {
+  border-color: var(--accent-color);
+  background-image: none;
+}
+
+.field-error {
+  min-height: 1.2em;
+  font-size: 0.82rem;
+  color: var(--error-color);
+  margin-top: 4px;
+}
+
+.rating-group {
+  border: 1px solid #dbe7e4;
+  border-radius: 10px;
+  padding: 16px 18px 8px;
+  margin: 0;
+}
+
+.rating-group legend {
+  float: none;
+  width: auto;
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0 8px;
+  margin-bottom: 0;
+  color: var(--heading-color);
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.form-result {
+  margin-top: 20px;
+  background: #0b1f33;
+  color: #e6f4f1;
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  box-shadow: var(--shadow);
+}
+
+.form-result h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.form-result p {
+  color: #e6f4f1;
+  margin: 0 0 4px;
+  font-family: var(--mono-font);
+  font-size: 0.92rem;
+}
+
+.form-result strong {
+  color: var(--accent-light);
+}
+
+.form-result .result-average {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1.05rem;
+}
